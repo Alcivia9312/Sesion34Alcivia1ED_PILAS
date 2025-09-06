@@ -1,0 +1,29 @@
+@startuml
+
+skin rose
+title casos de uso - ECOMMERCE UACM Alcivia
+
+left to right direction
+
+
+actor cliente
+actor administrador
+
+rectangle "Ecommerce webSite"{
+administrador --> (Ingresar Sistema)#red
+administrador --> (Buscar Producto)#red
+administrador --> (Cancelar Compra)#red
+cliente --> (Ingresar Sistema)#blue
+cliente --> (Buscar Producto)#blue
+cliente --> (Agregar Producto)#blue
+cliente --> (Realizar Pedido)#blue
+cliente --> (Cancelar Orden)#blue
+(Cancelar Orden) --> (Solicitar Reembolso) : "<<include>>"
+(Cancelar Compra) --> (Solicitar Reembolso) : "<<include>>"
+(Buscar Producto) --> (Imprimir Detalle) : "<<extends>>"
+
+}
+
+
+
+@enduml
